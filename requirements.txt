@@ -1,0 +1,32 @@
+# loading dotenv
+python-dotenv
+
+# framework for ai agents
+langchain
+langchain-core
+langchain-community
+
+## llm provider
+langchain-groq
+langchain-text-splitters
+
+# vector store
+langchain-qdrant
+qdrant-client
+
+# notebook
+jupyter
+ipykernel
+
+# web app
+streamlit
+
+## LLM gateways
+portkey-ai
+langchain-openai
+
+## evaluations
+openevals
+
+# tests
+pytest
