@@ -1,0 +1,1 @@
+# we make __init__.py an empty file to make hr_assistant a package
