@@ -9,7 +9,7 @@ The project includes two ways to use the assistant:
 
 ## Demo
 
-[▶ Watch the demo video](assets/demo.mp4)
+https://github.com/user-attachments/assets/71175df5-1807-43fa-a2bd-6acc107ddd91
 
 > The demo file is included in this repository at `assets/demo.mp4`. Open the link above to play or download it if your README viewer does not render local MP4 files inline.
 
