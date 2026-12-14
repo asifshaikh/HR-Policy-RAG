@@ -21,15 +21,15 @@ For every question, the agent is instructed to call the HR-policy search tool fi
 
 ## Tech stack
 
-| Technology | Purpose |
-| --- | --- |
-| Python | Application language and command-line entry point |
-| LangChain | Document loading, chunking, retrieval tool, and agent orchestration |
-| Groq API (`langchain-groq`) | Fast chat-model inference for the final answer |
-| Jina Embeddings API | Converts policy chunks and questions into vectors |
-| FAISS | Local similarity-search index persisted under `data/faiss_index/` |
-| Streamlit | Chat-style web UI |
-| `uv` | Fast Python environment and dependency management |
+| Technology                  | Purpose                                                             |
+| --------------------------- | ------------------------------------------------------------------- |
+| Python                      | Application language and command-line entry point                   |
+| LangChain                   | Document loading, chunking, retrieval tool, and agent orchestration |
+| Groq API (`langchain-groq`) | Fast chat-model inference for the final answer                      |
+| Jina Embeddings API         | Converts policy chunks and questions into vectors                   |
+| FAISS                       | Local similarity-search index persisted under `data/faiss_index/`   |
+| Streamlit                   | Chat-style web UI                                                   |
+| `uv`                        | Fast Python environment and dependency management                   |
 
 ## How it works
 
@@ -171,18 +171,18 @@ The CLI builds the assistant and asks three predefined questions about annual le
 
 ## `hr_assistant` package
 
-| File | Responsibility |
-| --- | --- |
-| `__init__.py` | Marks `hr_assistant` as a Python package. |
-| `config.py` | Loads `.env`, centralizes API keys, file paths, model names, chunk settings, retrieval count, system prompt, and API-key validation. |
-| `document_loader.py` | Reads the source handbook with LangChain's `TextLoader`. |
-| `splitter.py` | Splits loaded documents into overlapping, retrieval-friendly chunks. |
-| `embeddings.py` | Creates the Jina embeddings client using the configured embedding model. |
-| `vector_store.py` | Builds, persists, reloads, and queries the local FAISS index. |
-| `tools.py` | Wraps the retriever as the `search_hr_policy` tool available to the agent. |
-| `llm.py` | Creates the Groq chat model used to formulate answers. |
-| `agent.py` | Creates the LangChain agent and attaches its system prompt and tools. |
-| `pipeline.py` | Connects all pieces into `build_hr_assistant()` and exposes `ask()` for both the UI and CLI. |
+| File                 | Responsibility                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `__init__.py`        | Marks `hr_assistant` as a Python package.                                                                                            |
+| `config.py`          | Loads `.env`, centralizes API keys, file paths, model names, chunk settings, retrieval count, system prompt, and API-key validation. |
+| `document_loader.py` | Reads the source handbook with LangChain's `TextLoader`.                                                                             |
+| `splitter.py`        | Splits loaded documents into overlapping, retrieval-friendly chunks.                                                                 |
+| `embeddings.py`      | Creates the Jina embeddings client using the configured embedding model.                                                             |
+| `vector_store.py`    | Builds, persists, reloads, and queries the local FAISS index.                                                                        |
+| `tools.py`           | Wraps the retriever as the `search_hr_policy` tool available to the agent.                                                           |
+| `llm.py`             | Creates the Groq chat model used to formulate answers.                                                                               |
+| `agent.py`           | Creates the LangChain agent and attaches its system prompt and tools.                                                                |
+| `pipeline.py`        | Connects all pieces into `build_hr_assistant()` and exposes `ask()` for both the UI and CLI.                                         |
 
 ## Configuration
 
@@ -197,9 +197,8 @@ Change these values in `config.py` to experiment with model, retrieval, or chunk
 
 ## Future phases
 
-1. **Logging:** Add structured logs for startup, index creation, retrievals, latency, errors, and user requests—with sensitive data redacted.
+1. ~~**Logging:** Add structured logs for startup, index creation, retrievals, latency, errors, and user requests—with sensitive data redacted.~~ **completed✔️**
 2. **Guardrails:** Add prompt-injection defenses, input/output validation, PII detection and redaction, content policies, and answer citations or confidence thresholds.
 3. **Observability:** Instrument traces, metrics, and evaluation datasets to monitor retrieval quality, tool usage, response latency, token cost, and groundedness over time.
 4. **Dockerization:** Package the application in Docker with environment-variable configuration, persistent index storage, and a production-ready Streamlit deployment path.
 5. **Cloud vector databases:** Replace or complement local FAISS with a managed vector database such as Qdrant Cloud, Pinecone, Weaviate, or a cloud-hosted PostgreSQL/pgvector deployment for scalable, multi-user retrieval.
-
