@@ -1,6 +1,9 @@
 """ Step 2: Split the document into smaller, searchable chunks """
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from hr_assistant import config
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 def split_into_chunks(documents):
     """ Split the document into smaller chunks for better searchability. """
@@ -9,4 +12,5 @@ def split_into_chunks(documents):
         chunk_overlap=config.CHUNK_OVERLAP,
     )
     chunks = text_splitter.split_documents(documents)
+    logger.info("Split document(s) into %d chunk(s)",len(chunks))
     return chunks
