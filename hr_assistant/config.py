@@ -8,6 +8,11 @@ load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 JINA_API_KEY = os.getenv("JINA_API_KEY")
 
+## TRACING
+LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
+LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING")
+LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT")
+
 ## DATA PATHS / VECTOR STORE PATH
 DATA_FILE_PATH = os.path.join("data", "hr-policy.txt")
 
