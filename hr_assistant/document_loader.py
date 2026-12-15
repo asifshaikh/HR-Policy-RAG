@@ -10,8 +10,8 @@ def load_document(filepath: str = config.DATA_FILE_PATH) -> list:
     """ Load the document from the specified file path. and return it as a list of LangChain documents """
     logger.info("LOADING DOCUMENTS from document '%s'", filepath)
     loader = TextLoader(filepath, encoding="utf-8")
-    logger.info("Loaded %d document(s)", len(loader))
     documents = loader.load()
+    logger.info("Loaded %d document(s)", len(documents))
     return documents
 
 
