@@ -197,7 +197,7 @@ Change these values in `config.py` to experiment with model, retrieval, or chunk
 ## Future phases
 
 1. ~~**Logging:** Add structured logs for startup, index creation, retrievals, latency, errors, and user requests—with sensitive data redacted.~~ **completed✔️**
-2. **Guardrails:** Add prompt-injection defenses, input/output validation, PII detection and redaction, content policies, and answer citations or confidence thresholds.
-3. ~~**Observability:** Instrument traces, metrics, and evaluation datasets to monitor retrieval quality, tool usage, response latency, token cost, and groundedness over time.~~**completed✔️**
+2. ~~**Guardrails:** Add prompt-injection defenses, input/output validation, PII detection and redaction, content policies, and answer citations or confidence thresholds.~~ **completed✔️**
+3. ~~**Observability:** Instrument traces, metrics, and evaluation datasets to monitor retrieval quality, tool usage, response latency, token cost, and groundedness over time.~~ **completed✔️**
 4. **Dockerization:** Package the application in Docker with environment-variable configuration, persistent index storage, and a production-ready Streamlit deployment path.
 5. **Cloud vector databases:** Replace or complement local FAISS with a managed vector database such as Qdrant Cloud, Pinecone, Weaviate, or a cloud-hosted PostgreSQL/pgvector deployment for scalable, multi-user retrieval.
